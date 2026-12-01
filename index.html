@@ -25,7 +25,7 @@
   }
   document.addEventListener("click", function(e){
     var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
-    var h = a.getAttribute("href"); if (!/^(index|contact|project)\.html/.test(h)) return;
+    var h = a.getAttribute("href"); if (!/^\/(contact|project)?(?=[?#]|$)/.test(h)) return;
     var hash = h.indexOf("#") > -1 ? h.slice(h.indexOf("#")) : "", path = h.split("#")[0].split("?");
     var qs = (path[1] || "").split("&").filter(function(x){ return x && !/^m=/.test(x); });
     qs.push("m=" + current());
@@ -382,7 +382,7 @@ dialog:focus,dialog:focus-visible,.sheet:focus,.sheet:focus-visible{outline:none
       <img class="lt" src="cat-logo.png" alt="Lazy Tale Studio" width="33" height="44"><img class="dk" src="cat-logo-dark.png" alt="Lazy Tale Studio" width="44" height="44">
     </a>
     <nav class="menu" aria-label="Main" data-nav-list>
-      <a href="#work" data-nav-link>Work</a><a href="#services" data-nav-link>Services</a><a href="#about" data-nav-link>About</a><a href="#faq" data-nav-link>FAQ</a><a href="contact.html" data-nav-link>Contact</a>
+      <a href="#work" data-nav-link>Work</a><a href="#services" data-nav-link>Services</a><a href="#about" data-nav-link>About</a><a href="#faq" data-nav-link>FAQ</a><a href="/contact" data-nav-link>Contact</a>
       <span class="dot" aria-hidden="true"></span>
     </nav>
     <div class="actions">
@@ -390,7 +390,7 @@ dialog:focus,dialog:focus-visible,.sheet:focus,.sheet:focus-visible{outline:none
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
-      <a class="cta2" href="contact.html"><span class="lbl">Start a Project</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M1.9 11.43L11.43 1.9M11.43 11.43V1.9H1.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="cta2" href="/contact"><span class="lbl">Start a Project</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M1.9 11.43L11.43 1.9M11.43 11.43V1.9H1.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       <button class="icon-btn burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
         <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
@@ -398,9 +398,9 @@ dialog:focus,dialog:focus-visible,.sheet:focus,.sheet:focus-visible{outline:none
   </div>
   <nav class="drawer" id="drawer" aria-label="Mobile">
     <div class="inner">
-      <a href="#work" data-nav-link>Work</a><a href="#services" data-nav-link>Services</a><a href="#about" data-nav-link>About</a><a href="#faq" data-nav-link>FAQ</a><a href="contact.html" data-nav-link>Contact</a>
+      <a href="#work" data-nav-link>Work</a><a href="#services" data-nav-link>Services</a><a href="#about" data-nav-link>About</a><a href="#faq" data-nav-link>FAQ</a><a href="/contact" data-nav-link>Contact</a>
       <div class="foot">
-        <a class="cta2" href="contact.html"><span class="lbl">Start a Project</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M1.9 11.43L11.43 1.9M11.43 11.43V1.9H1.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="cta2" href="/contact"><span class="lbl">Start a Project</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M1.9 11.43L11.43 1.9M11.43 11.43V1.9H1.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <button class="icon-btn theme" type="button" id="theme2" aria-label="Switch light or dark mode">
           <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -479,7 +479,7 @@ dialog:focus,dialog:focus-visible,.sheet:focus,.sheet:focus-visible{outline:none
         <p class="note">Lazy Tale is an illustration studio for stories. Since 2018 we've painted custom book covers, TTRPG and game art, comics and whole worlds for authors, publishers and game makers.</p>
         <div class="side">
         <p class="b">Lazy in name, never in craft. Every piece is drawn by hand, from the first sketch to the final file.</p>
-        <a class="cta" href="project.html?p=sword-and-stones"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>See how we work</span></a>
+        <a class="cta" href="/project?p=sword-and-stones"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>See how we work</span></a>
         </div>
       </div>
     </div>
@@ -507,7 +507,7 @@ dialog:focus,dialog:focus-visible,.sheet:focus,.sheet:focus-visible{outline:none
         <div>
           <div class="eyebrow">Start a project</div>
           <h2 style="margin-top:12px">Got a story?<br><span class="hl">Let's draw it.</span></h2>
-          <a class="cta" href="contact.html" style="margin-top:26px"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>Start a Project</span></a>
+          <a class="cta" href="/contact" style="margin-top:26px"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>Start a Project</span></a>
           <div class="mailrow"><span id="addr">aesmunandi@gmail.com</span><button type="button" id="copy">Copy</button></div>
           <div class="meta">Or find us on Discord: aesmunandi</div>
         </div>
@@ -515,7 +515,7 @@ dialog:focus,dialog:focus-visible,.sheet:focus,.sheet:focus-visible{outline:none
           <a href="#work">Work <span>→</span></a>
           <a href="#services">Services <span>→</span></a>
           <a href="#about">About <span>→</span></a>
-          <a href="contact.html">Contact <span>→</span></a>
+          <a href="/contact">Contact <span>→</span></a>
           <a href="https://www.instagram.com/aesmunandi/" target="_blank" rel="noopener">Instagram <span>↗</span></a>
         </div>
       </div>
@@ -666,7 +666,7 @@ function show(i){
   const src = IMG[p.id], crops = p.crops || ["30% 22%","62% 48%","40% 82%"];
   const meta = [["Category", CATNAME[p.cat]], ["Format", p.type], p.year && ["Year", p.year], p.client && ["Client", p.client]].filter(Boolean);
   let proc = "";
-  const full = p.hasCase ? `<a class="cta fullcase" href="project.html?p=${encodeURIComponent(p.slug)}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>See the full process</span></a>` : "";
+  const full = p.hasCase ? `<a class="cta fullcase" href="/project?p=${encodeURIComponent(p.slug)}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>See the full process</span></a>` : "";
   if (p.process && p.process.length){
     proc = p.process.map(s => `<figure><div class="ph"><img src="${s.img}" alt="${s.label}" loading="lazy"></div><figcaption>${s.label}<span>${s.note || ""}</span></figcaption></figure>`).join("");
   } else if (SHOW_PROCESS_SLOTS){
