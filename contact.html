@@ -410,6 +410,8 @@ dialog:focus,dialog:focus-visible,.sheet:focus,.sheet:focus-visible{outline:none
 .cta.big{font-size:17px;padding:7px 22px 7px 7px}
 .cta.big i{width:40px;height:40px}
 .cta[disabled]{opacity:.6;pointer-events:none}
+.sent .followup{font-size:15px;color:var(--muted);max-width:52ch}
+.sent .followup a{color:var(--accent);font-weight:600}
 .status{margin:0;font-size:15px;color:var(--muted);min-height:1.5em}
 .status.ok{color:var(--accent);font-weight:600}
 .status.err{color:#d9534f;font-weight:500}
@@ -598,7 +600,7 @@ dialog:focus,dialog:focus-visible,.sheet:focus,.sheet:focus-visible{outline:none
 <script>
 /* Form delivery: Web3Forms sends each brief to the studio's email.
    Paste the access key from web3forms.com between the quotes below. */
-const WEB3FORMS_KEY = "PASTE-YOUR-WEB3FORMS-KEY-HERE";
+const WEB3FORMS_KEY = "d0b73042-018a-4cfa-bad3-2f8815703a90";
 const STUDIO_EMAIL = "aesmunandi@gmail.com";
 
 const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
@@ -695,6 +697,7 @@ form.addEventListener("submit", async e => {
     form.innerHTML = `<div class="sent"><div class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h2>Thanks, your brief is on its way!</h2>
       <p>We'll read it carefully and reply to <b>${payload.Email.replace(/[<>&"]/g, "")}</b> within two working days with a quote and a timeline.</p>
+      <p class="followup">No reply after two days? Please check your spam folder, then reach us directly at <a href="mailto:${STUDIO_EMAIL}">${STUDIO_EMAIL}</a>${(document.getElementById("disc")||{}).textContent ? ` or on Discord (<b>${document.getElementById("disc").textContent.replace(/[<>&"]/g, "")}</b>)` : ""}.</p>
       <a class="cta" href="index.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>Back to the portfolio</span></a></div>`;
     form.scrollIntoView({behavior:"smooth", block:"start"});
   } catch (err) {
